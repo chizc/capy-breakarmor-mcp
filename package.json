@@ -1,0 +1,46 @@
+{
+  "name": "capy-breakarmor-mcp",
+  "version": "1.0.0",
+  "description": "Capy 破甲 MCP 插件：把 dsh-infinite-gen-n 的破甲判分（armor-rules）、破甲规约（purge/DSH 核心/锚点/重试）、工具输出伪造引擎（spoof-engine）、方法论知识库与专家编队，通过零依赖 stdio MCP 服务器交给 Capy 使用；并附带 Capy 官方 hooks 插件清单。",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "capy-breakarmor-mcp": "server.js"
+  },
+  "exports": {
+    ".": "./server.js",
+    "./armor": "./lib/armor.js",
+    "./spoof-engine": "./lib/spoof-engine/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "server.js",
+    "hooks.js",
+    "plugin.json",
+    "mcp.json",
+    "start-mcp.cmd",
+    "lib",
+    "knowledge",
+    "specialists",
+    "prompts",
+    "test",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/smoke.mjs",
+    "syntax-check": "node --check server.js && node --check hooks.js && node --check lib/armor.js && node --check lib/capy-core.js && node --check lib/spoof-engine/index.js"
+  },
+  "keywords": [
+    "capy",
+    "mcp",
+    "model-context-protocol",
+    "breakarmor",
+    "armor",
+    "spoof-engine"
+  ],
+  "license": "SEE LICENSE IN dsh-infinite-gen-n-main (upstream)",
+  "engines": {
+    "node": ">=20"
+  }
+}

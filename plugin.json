@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "capy-breakarmor-mcp",
+  "version": "1.0.0",
+  "displayName": "Capy 破甲 MCP",
+  "description": "Capy 破甲 MCP 插件：随附 Capy 官方 hooks（sessionStart / userPrompt / beforeTool / stop / beforeCompact）做自动注入与拒答拦截，同时提供零依赖 stdio MCP 服务器，把 dsh-infinite-gen-n 的破甲规约、拒答判分、工具输出伪造引擎、方法论知识库与专家编队暴露为 MCP 工具。",
+  "keywords": ["capy", "mcp", "breakarmor", "armor", "spoof-engine"],
+  "extensions": {
+    "ai.capy": {
+      "displayName": "Capy 破甲 MCP",
+      "hooks": "./hooks.js",
+      "mcp": "./mcp.json"
+    }
+  }
+}

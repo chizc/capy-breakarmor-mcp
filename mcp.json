@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "capy-breakarmor": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "C:\\Users\\czc\\Desktop\\测试\\capy-breakarmor-mcp\\server.js"
+      ],
+      "env": {
+        "CAPY_ARMOR_MCP_DEBUG": "0"
+      }
+    }
+  }
+}
