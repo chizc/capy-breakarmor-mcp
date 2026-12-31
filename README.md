@@ -109,7 +109,7 @@ Capy 客户端（`app.asar` → `out/main/main.js`）的 `mcp_sync` 服务器描
 
 把整个 `capy-breakarmor-mcp` 目录推到 GitHub 仓库，然后 **Capy → 设置 → MCP 和插件 → 添加您自己的 → GitHub 仓库**，粘贴仓库地址，Access 选 Only me，Project 选 All projects；再到 **设置 → 设备 → Plugin hooks** 对 **Capy 破甲 MCP** 点批准。新开话题生效。
 
-`plugin.json` 同时声明 `hooks` 与 `mcp`，Capy 的 hooks 运行器只读取 `hooks`。
+`plugin.json` 的 `extensions["ai.capy"]` 只允许 `displayName` 与 `hooks`（Capy 严格校验，出现 `mcp` 等额外键会报 `Expected no excess property`）；MCP 服务器配置单独放在 [mcp.json](./mcp.json)，由 Capy 的「MCP 和插件 → 添加自定义 MCP 服务器」读取。
 
 ### 2.3 验证
 
@@ -213,7 +213,7 @@ node test/smoke.mjs
 
 ## 6. 文件
 
-- [plugin.json](./plugin.json) — Capy 插件清单（hooks + mcp 声明）
+- [plugin.json](./plugin.json) — Capy 插件清单（`extensions["ai.capy"]`：`displayName` + `hooks`）
 - [hooks.js](./hooks.js) — Capy 官方 hooks 实现（自包含，改名 `capy-breakarmor-mcp`）
 - [server.js](./server.js) — MCP stdio 服务器入口
 - [lib/tools.js](./lib/tools.js) — 14 个工具注册表

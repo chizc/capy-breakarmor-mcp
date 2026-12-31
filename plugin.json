@@ -8,8 +8,7 @@
   "extensions": {
     "ai.capy": {
       "displayName": "Capy 破甲 MCP",
-      "hooks": "./hooks.js",
-      "mcp": "./mcp.json"
+      "hooks": "./hooks.js"
     }
   }
 }
